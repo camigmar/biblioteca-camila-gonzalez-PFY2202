@@ -1,0 +1,63 @@
+/* Mismo orden de capas que tailwind.css */
+@layer theme, base, components, utilities;
+
+/* Todo va en la capa base para que las clases de Tailwind le ganen */
+@layer base {
+  /* Colores y medidas del sitio (tema oscuro con acento verde lima) */
+  :root {
+    color-scheme: dark;
+    --fondo: #0e0f11;
+    --superficie: #1a1c1f;
+    --superficie-2: #25282c;
+    --borde: #3a3e44;
+    --texto: #f2f3f5;
+    --texto-suave: #a9afb7;
+    --acento: #d4f34a;
+    --acento-hover: #e2ff6e;
+    --acento-tenue: #2b3216;
+    /* Texto oscuro para leer bien sobre el lima */
+    --texto-sobre-acento: #0e0f11;
+    --rojo: #ff8f85;
+    --rojo-fondo: #2c1618;
+    --rojo-borde: #6b2a27;
+    --radio: 28px;
+    --radio-grande: 40px;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--fuente);
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+  }
+
+  /* Titulares grandes y livianos */
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    color: var(--texto);
+    line-height: 1.15;
+  }
+
+  h1,
+  h2 {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+}
