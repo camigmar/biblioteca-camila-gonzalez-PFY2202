@@ -1,6 +1,7 @@
 import { http, graphql, HttpResponse, delay } from 'msw'
 import { urlGraphql } from '../api/apolloClient.js'
 import { entrenamientos, detallesPorEntrenamiento } from './data.js'
+import { handlersBiblioteca } from './handlersBiblioteca.js'
 
 // GraphQL solo en la misma dirección que usa Apollo
 const api = graphql.link(urlGraphql)
@@ -47,4 +48,7 @@ export const handlers = [
       },
     })
   }),
+
+  // Handlers de la biblioteca (libros, usuarios y préstamos)
+  ...handlersBiblioteca,
 ]
