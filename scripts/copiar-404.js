@@ -1,5 +1,5 @@
 // Copia dist/index.html como dist/404.html
-// GitHub Pages muestra 404.html cuando se recarga una ruta interna (por ejemplo /productos),
+// GitHub Pages muestra 404.html cuando se recarga una ruta interna (por ejemplo /catalogo),
 // así la app carga igual y React Router muestra la página correcta
 import { copyFileSync, existsSync } from 'node:fs'
 
