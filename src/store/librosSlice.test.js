@@ -1,11 +1,13 @@
 import { http, HttpResponse } from 'msw'
-import { libros } from '../mocks/dataBiblioteca.js'
+import { libros } from '../mocks/data.js'
 import { server } from '../mocks/server.js'
 import { crearStore } from './index.js'
 import {
   cargarLibros,
   seleccionarGenero,
+  selectDisponiblesAhora,
   selectGeneros,
+  selectLibroDestacado,
   selectLibrosVisibles,
 } from './librosSlice.js'
 
@@ -121,5 +123,31 @@ describe('selectores', () => {
     const visibles = selectLibrosVisibles(storeConLibros('Poesía').getState())
     expect(visibles).toHaveLength(4)
     expect(visibles.every((l) => l.genero === 'Poesía')).toBe(true)
+  })
+})
+
+describe('selectores del Inicio', () => {
+  // Libros con copias calculadas a mano para la prueba
+  const items = [
+    { id: 'a', genero: 'Novela', copiasDisponibles: 1 },
+    { id: 'b', genero: 'Novela', copiasDisponibles: 3 },
+    { id: 'c', genero: 'Poesía', copiasDisponibles: 3 },
+    { id: 'd', genero: 'Poesía', copiasDisponibles: 0 },
+    { id: 'e', genero: 'Historia', copiasDisponibles: 2 },
+  ]
+  const estado = { libros: { items, estado: 'listo', error: null, generoActivo: 'Todos' } }
+
+  test('selectLibroDestacado elige el de más copias disponibles (el primero si empatan)', () => {
+    expect(selectLibroDestacado(estado).id).toBe('b')
+  })
+
+  test('selectDisponiblesAhora deja fuera al destacado y a los sin copias', () => {
+    expect(selectDisponiblesAhora(estado).map((l) => l.id)).toEqual(['a', 'c', 'e'])
+  })
+
+  test('sin libros no hay destacado', () => {
+    const vacio = { libros: { ...estado.libros, items: [] } }
+    expect(selectLibroDestacado(vacio)).toBeNull()
+    expect(selectDisponiblesAhora(vacio)).toEqual([])
   })
 })

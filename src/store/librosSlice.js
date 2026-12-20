@@ -81,3 +81,20 @@ export const selectLibrosVisibles = createSelector(
     })
   },
 )
+
+// Libro destacado del Inicio: el que tiene más copias disponibles
+// Si hay empate se queda el primero
+export const selectLibroDestacado = createSelector([selectLibros], (libros) =>
+  libros.reduce(
+    (mejor, libro) =>
+      !mejor || libro.copiasDisponibles > mejor.copiasDisponibles ? libro : mejor,
+    null,
+  ),
+)
+
+// Hasta 6 libros con copias disponibles, sin repetir el destacado
+export const selectDisponiblesAhora = createSelector(
+  [selectLibros, selectLibroDestacado],
+  (libros, destacado) =>
+    libros.filter((l) => l.copiasDisponibles > 0 && l.id !== destacado?.id).slice(0, 6),
+)

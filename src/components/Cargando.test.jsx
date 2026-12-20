@@ -8,7 +8,7 @@ describe('Cargando', () => {
   })
 
   test('muestra el mensaje que recibe', () => {
-    render(<Cargando mensaje="Cargando ejercicios…" />)
-    expect(screen.getByRole('status')).toHaveTextContent('Cargando ejercicios…')
+    render(<Cargando mensaje="Cargando libros…" />)
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando libros…')
   })
 })

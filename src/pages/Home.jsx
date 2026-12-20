@@ -1,71 +1,121 @@
-import Antetitulo from '../components/Antetitulo.jsx'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router'
 import Boton from '../components/Boton.jsx'
 import Cargando from '../components/Cargando.jsx'
 import Contenedor from '../components/Contenedor.jsx'
+import EncabezadoPagina from '../components/EncabezadoPagina.jsx'
+import Etiqueta from '../components/Etiqueta.jsx'
 import MensajeError from '../components/MensajeError.jsx'
-import TarjetaEntrenamiento from '../components/TarjetaEntrenamiento.jsx'
-import { useEntrenamientos } from '../hooks/useEntrenamientos.js'
+import PortadaLibro from '../components/PortadaLibro.jsx'
+import Tarjeta from '../components/Tarjeta.jsx'
+import {
+  cargarLibros,
+  selectDisponiblesAhora,
+  selectErrorLibros,
+  selectEstadoLibros,
+  selectLibroDestacado,
+} from '../store/librosSlice.js'
 
-// Página de inicio: título arriba y los primeros 3 entrenamientos (REST)
+// Tarjeta del libro destacado: portada a la izquierda y datos a la derecha
+function LibroDestacado({ libro }) {
+  const { id, titulo, autor, genero, copiasDisponibles, copiasTotales } = libro
+
+  return (
+    <Tarjeta
+      como="section"
+      aria-labelledby="titulo-destacado"
+      className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8"
+    >
+      {/* Decorativa: el título y el autor ya se leen al lado */}
+      <PortadaLibro libro={libro} tamano="grande" decorativa className="self-center sm:self-auto" />
+      <div className="flex flex-col items-start">
+        <h2 id="titulo-destacado" className="text-sm font-semibold tracking-normal text-[var(--acento-hover)]">
+          Libro destacado
+        </h2>
+        <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{titulo}</h3>
+        <p className="mt-1 text-[var(--texto-suave)]">{autor}</p>
+        <Etiqueta className="mt-4">{genero}</Etiqueta>
+        <p className="mt-4">
+          Quedan {copiasDisponibles} de {copiasTotales} copias disponibles
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Boton to={`/catalogo/${id}`}>Ver libro</Boton>
+          <Boton to="/catalogo" variante="secundario">
+            Ver catálogo
+          </Boton>
+        </div>
+      </div>
+    </Tarjeta>
+  )
+}
+
+// Grilla de portadas; cada una lleva al detalle del libro
+function GrillaDisponibles({ libros }) {
+  return (
+    <section aria-labelledby="titulo-disponibles" className="mt-12">
+      <h2 id="titulo-disponibles" className="text-[1.6rem] sm:text-[2rem]">
+        Disponibles ahora
+      </h2>
+      {/* 3 columnas en móvil y 6 en pantallas grandes */}
+      <ul className="m-0 mt-6 grid list-none grid-cols-3 gap-4 p-0 lg:grid-cols-6">
+        {libros.map((libro) => (
+          <li key={libro.id}>
+            <Link
+              to={`/catalogo/${libro.id}`}
+              className="block rounded-[6px] text-[var(--texto)] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--acento)]"
+            >
+              <PortadaLibro libro={libro} tamano="completa" decorativa />
+              <p className="mt-2 line-clamp-2 text-sm font-semibold leading-snug">{libro.titulo}</p>
+              <p className="truncate text-xs text-[var(--texto-suave)]">{libro.autor}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+// Página de inicio: libro destacado y libros disponibles (Redux)
 function Home() {
-  const { datos: entrenamientos, cargando, error, reintentar } = useEntrenamientos()
+  const dispatch = useDispatch()
+  const estado = useSelector(selectEstadoLibros)
+  const error = useSelector(selectErrorLibros)
+  const destacado = useSelector(selectLibroDestacado)
+  const disponibles = useSelector(selectDisponiblesAhora)
+
+  // Pide los libros al entrar (si ya están cargados, el thunk no vuelve a pedir)
+  useEffect(() => {
+    dispatch(cargarLibros())
+  }, [dispatch])
 
   return (
     <>
-      <section
-        aria-labelledby="titulo-inicio"
-        className="rounded-b-[var(--radio-grande)] bg-[var(--superficie)] pb-10 sm:pb-12"
-      >
-        <Contenedor className="flex flex-col gap-6 pt-4 md:flex-row md:items-end md:justify-between md:pt-8">
-          <div>
-            <Antetitulo>Es hora de moverse</Antetitulo>
-            <h1 id="titulo-inicio" className="mt-3 text-[2.4rem] sm:text-[3.2rem]">
-              Entrena <span className="text-[var(--acento)]">a tu ritmo</span>
-            </h1>
-            <p className="mt-3 max-w-lg text-[var(--texto-suave)] sm:text-lg">
-              Elige un entrenamiento de cardio, fuerza o flexibilidad y revisa sus ejercicios.
-            </p>
-          </div>
-          <Boton to="/entrenamientos" className="self-start md:self-auto">
-            Ver entrenamientos
-          </Boton>
-        </Contenedor>
-      </section>
+      <EncabezadoPagina
+        antetitulo="Biblioteca comunitaria"
+        titulo="Encuentra tu próxima lectura"
+        descripcion="Revisa el catálogo, mira qué libros están disponibles y pídelos prestados."
+      />
 
       <Contenedor className="pt-10 sm:pt-12">
-        <section aria-labelledby="titulo-destacados">
-          <h2 id="titulo-destacados" className="text-[1.8rem] sm:text-[2.2rem]">
-            Entrenamientos destacados
-          </h2>
+        {(estado === 'inactivo' || estado === 'cargando') && (
+          <Cargando mensaje="Cargando libros…" />
+        )}
 
-          {cargando && <Cargando mensaje="Cargando entrenamientos…" />}
+        {estado === 'error' && (
+          <MensajeError
+            titulo="No pudimos cargar los libros"
+            mensaje={error}
+            onReintentar={() => dispatch(cargarLibros())}
+          />
+        )}
 
-          {error && (
-            <MensajeError
-              titulo="No pudimos cargar los entrenamientos"
-              mensaje={error.message}
-              onReintentar={reintentar}
-            />
-          )}
-
-          {entrenamientos && (
-            <>
-              {/* Grilla: 1 columna en móvil y 3 en escritorio */}
-              <ul className="m-0 mt-6 grid list-none gap-6 p-0 md:grid-cols-3">
-                {entrenamientos.slice(0, 3).map((entrenamiento) => (
-                  <li key={entrenamiento.id}>
-                    <TarjetaEntrenamiento entrenamiento={entrenamiento} />
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 text-center">
-                <Boton to="/entrenamientos" variante="contorno">
-                  Ver todos los entrenamientos
-                </Boton>
-              </div>
-            </>
-          )}
-        </section>
+        {estado === 'listo' && destacado && (
+          <>
+            <LibroDestacado libro={destacado} />
+            <GrillaDisponibles libros={disponibles} />
+          </>
+        )}
       </Contenedor>
     </>
   )

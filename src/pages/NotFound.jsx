@@ -6,11 +6,11 @@ function NotFound() {
   return (
     <EncabezadoPagina
       antetitulo="Error 404"
-      titulo="Página no encontrada"
-      descripcion="Esta página no existe. Revisa la dirección o vuelve a los entrenamientos."
+      titulo="Esta página no existe"
+      descripcion="Revisa la dirección o vuelve al inicio para buscar tu próxima lectura."
     >
-      <Boton to="/entrenamientos" className="mt-8">
-        Ver entrenamientos
+      <Boton to="/" className="mt-8">
+        Volver al inicio
       </Boton>
     </EncabezadoPagina>
   )

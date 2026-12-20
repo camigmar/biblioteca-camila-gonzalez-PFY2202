@@ -6,8 +6,9 @@ import MenuSuperior from '../components/MenuSuperior.jsx'
 function Layout() {
   return (
     // Columna del alto de la pantalla
-    <div className="flex min-h-screen flex-col">
-      {/* Menú de arriba */}
+    // En móvil deja espacio abajo para que la barra del menú no tape el footer
+    <div className="flex min-h-screen flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* Menú de arriba (en móvil, barra de abajo) */}
       <MenuSuperior />
 
       {/* Aquí se muestra la página actual, ocupa el espacio que sobra */}

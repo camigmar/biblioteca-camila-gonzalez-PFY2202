@@ -1,6 +1,6 @@
 import { http, graphql, HttpResponse, delay } from 'msw'
 import { urlGraphql } from '../api/apolloClient.js'
-import { libros, usuarios, prestamos, conCopias } from './dataBiblioteca.js'
+import { libros, usuarios, prestamos, conCopias } from './data.js'
 
 // GraphQL solo en la misma dirección que usa Apollo
 const api = graphql.link(urlGraphql)
@@ -11,9 +11,9 @@ function libroGraphql(libroId) {
   return { __typename: 'Libro', id, titulo, autor, isbn }
 }
 
-// Respuestas de la biblioteca (REST y GraphQL)
+// Respuestas del backend simulado de la biblioteca (REST y GraphQL)
 // Todas esperan 700 ms para que se note el estado de carga
-export const handlersBiblioteca = [
+export const handlers = [
   // REST: lista de libros con sus copias
   http.get('*/api/libros', async () => {
     await delay(700)
