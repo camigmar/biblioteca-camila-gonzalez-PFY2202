@@ -82,6 +82,13 @@ export const selectLibrosVisibles = createSelector(
   },
 )
 
+// Total de libros de cada género (sin el máximo de 10), por ejemplo { Novela: 12 }
+export const selectConteoPorGenero = createSelector([selectLibros], (libros) => {
+  const conteo = {}
+  for (const libro of libros) conteo[libro.genero] = (conteo[libro.genero] ?? 0) + 1
+  return conteo
+})
+
 // Libro destacado del Inicio: el que tiene más copias disponibles
 // Si hay empate se queda el primero
 export const selectLibroDestacado = createSelector([selectLibros], (libros) =>

@@ -5,6 +5,7 @@ import { crearStore } from './index.js'
 import {
   cargarLibros,
   seleccionarGenero,
+  selectConteoPorGenero,
   selectDisponiblesAhora,
   selectGeneros,
   selectLibroDestacado,
@@ -88,6 +89,18 @@ describe('cargarLibros', () => {
 })
 
 describe('selectores', () => {
+  test('selectConteoPorGenero cuenta todos los libros de cada género', () => {
+    expect(selectConteoPorGenero(storeConLibros().getState())).toEqual({
+      Novela: 12,
+      Fantasía: 6,
+      'Ciencia ficción': 6,
+      Historia: 5,
+      Poesía: 4,
+    })
+    // Sin libros el conteo queda vacío
+    expect(selectConteoPorGenero(crearStore().getState())).toEqual({})
+  })
+
   test('selectGeneros pone Todos primero y luego los 5 géneros', () => {
     const store = storeConLibros()
     expect(selectGeneros(store.getState())).toEqual([
