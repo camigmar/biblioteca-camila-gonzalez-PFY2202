@@ -3,27 +3,30 @@
 
 /* Todo va en la capa base para que las clases de Tailwind le ganen */
 @layer base {
-  /* Colores y medidas del sitio (tema oscuro con acento verde lima) */
+  /* Colores y medidas del sitio (tema claro crema con acento rosa) */
   :root {
-    color-scheme: dark;
-    --fondo: #0e0f11;
-    --superficie: #1a1c1f;
-    --superficie-2: #25282c;
-    --borde: #3a3e44;
-    --texto: #f2f3f5;
-    --texto-suave: #a9afb7;
-    --acento: #d4f34a;
-    --acento-hover: #e2ff6e;
-    --acento-tenue: #2b3216;
-    /* Texto oscuro para leer bien sobre el lima */
-    --texto-sobre-acento: #0e0f11;
-    --rojo: #ff8f85;
-    --rojo-fondo: #2c1618;
-    --rojo-borde: #6b2a27;
+    color-scheme: light;
+    --fondo: #f5eddc;
+    --superficie: #fbf7ee;
+    /* Chips y fondos suaves */
+    --superficie-2: #efe5d0;
+    --borde: #e6dac2;
+    --texto: #1f1a17;
+    --texto-suave: #6f665c;
+    --acento: #e11d67;
+    --acento-hover: #c4135a;
+    --acento-tenue: #fde3ec;
+    /* Texto blanco para leer bien sobre el rosa */
+    --texto-sobre-acento: #ffffff;
+    --rojo: #b42318;
+    --rojo-fondo: #fdecea;
+    --rojo-borde: #f2c4be;
     --radio: 28px;
     --radio-grande: 40px;
-    --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    /* Sombra suave y cálida */
+    --sombra: 0 6px 20px rgba(92, 64, 30, 0.08);
+    --fuente: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+      sans-serif;
   }
 
   * {
@@ -38,7 +41,6 @@
     line-height: 1.5;
   }
 
-  /* Titulares grandes y livianos */
   h1,
   h2,
   h3 {
@@ -47,10 +49,11 @@
     line-height: 1.15;
   }
 
+  /* Titulares en negrita con letras un poco más juntas */
   h1,
   h2 {
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   h3 {

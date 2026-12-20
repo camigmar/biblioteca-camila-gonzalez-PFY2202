@@ -1,4 +1,4 @@
-// Contenedor gris oscuro con esquinas muy redondeadas y un borde fino
+// Contenedor claro con esquinas muy redondeadas, borde fino y sombra suave
 // "como" elige la etiqueta (div, article, form...) y className agrega clases extra
 // El resto de props (onSubmit, role...) pasan directo a la etiqueta
 function Tarjeta({ como: Etiqueta = 'div', className = '', children, ...props }) {

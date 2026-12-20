@@ -1,7 +1,7 @@
-// Píldora chica con un texto corto (por ejemplo la categoría)
-// variante: 'tenue' (texto lima sobre fondo oscuro) | 'acento' (fondo lima, texto oscuro)
+// Píldora chica con un texto corto (por ejemplo el género)
+// variante: 'tenue' (chip beige con texto oscuro) | 'acento' (fondo rosa, texto blanco)
 const clasesVariante = {
-  tenue: 'bg-[var(--acento-tenue)] text-[var(--acento)]',
+  tenue: 'bg-[var(--superficie-2)] text-[var(--texto)]',
   acento: 'bg-[var(--acento)] text-[var(--texto-sobre-acento)]',
 }
 

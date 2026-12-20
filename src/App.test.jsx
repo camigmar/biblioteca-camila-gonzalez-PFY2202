@@ -28,7 +28,7 @@ describe('Rutas de la app', () => {
   test('el nombre del sitio lleva al inicio', async () => {
     const usuario = renderApp('/entrenamientos')
 
-    await usuario.click(screen.getByRole('link', { name: 'Fit Cami' }))
+    await usuario.click(screen.getByRole('link', { name: 'Lecturas para Todos' }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Entrena a tu ritmo' })).toBeInTheDocument()
   })

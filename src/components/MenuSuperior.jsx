@@ -1,17 +1,18 @@
 import { Link, NavLink } from 'react-router'
+import Logo from './Logo.jsx'
 
-// Foco visible en lima para navegar con el teclado
+// Foco visible en rosa para navegar con el teclado
 const foco = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)]'
 
-// Clases del enlace: el de la página actual va resaltado en lima
+// Clases del enlace: el de la página actual va en rosa con texto blanco
 function clasesEnlace({ isActive }) {
-  const base = `rounded-full px-4 py-2 no-underline transition-colors ${foco}`
+  const base = `rounded-full px-4 py-2 font-semibold no-underline transition-colors ${foco}`
   return isActive
-    ? `${base} bg-[var(--acento)] font-bold text-[var(--texto-sobre-acento)]`
+    ? `${base} bg-[var(--acento)] text-[var(--texto-sobre-acento)]`
     : `${base} text-[var(--texto-suave)] hover:bg-[var(--superficie-2)] hover:text-[var(--texto)]`
 }
 
-// Menú de arriba: nombre del sitio a la izquierda y enlaces a la derecha
+// Menú de arriba: logo a la izquierda y enlaces a la derecha
 // En móvil los elementos bajan a otra línea (flex-wrap)
 function MenuSuperior() {
   return (
@@ -20,12 +21,8 @@ function MenuSuperior() {
         aria-label="Principal"
         className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5"
       >
-        <Link
-          to="/"
-          className={`flex items-center gap-2 rounded-full text-xl font-bold text-[var(--texto)] no-underline ${foco}`}
-        >
-          <span aria-hidden="true">💪</span>
-          Fit Cami
+        <Link to="/" className={`rounded-full no-underline ${foco}`}>
+          <Logo />
         </Link>
         <ul className="m-0 flex list-none flex-wrap gap-1 p-0">
           <li>
