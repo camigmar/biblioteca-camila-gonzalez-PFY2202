@@ -9,16 +9,8 @@ import PortadaLibro from '../components/PortadaLibro.jsx'
 import Tarjeta from '../components/Tarjeta.jsx'
 import { GET_PRESTATARIOS_LIBRO } from '../graphql/queries.js'
 import { useLibro } from '../hooks/useLibro.js'
+import { mensajeErrorGraphql } from '../utils/errores.js'
 import { formatearFecha } from '../utils/fechas.js'
-
-// Pasa el error de Apollo a un mensaje en español (nunca el texto de Apollo)
-function mensajeErrorPrestamos(error) {
-  // Sin statusCode es que no hubo respuesta del servidor
-  if (error.networkError && !error.networkError.statusCode) {
-    return 'No pudimos conectarnos con el servidor. Revisa tu conexión.'
-  }
-  return 'No pudimos cargar los préstamos de este libro. Intenta de nuevo.'
-}
 
 // Datos principales: portada a la izquierda y título, autor, género e ISBN a la derecha
 function EncabezadoLibro({ libro }) {
@@ -88,7 +80,7 @@ function QuienTieneLasCopias({ id }) {
       ) : error ? (
         <MensajeError
           titulo="No pudimos cargar los préstamos"
-          mensaje={mensajeErrorPrestamos(error)}
+          mensaje={mensajeErrorGraphql(error, 'los préstamos de este libro')}
           onReintentar={reintentar}
         />
       ) : prestamos?.length === 0 ? (
