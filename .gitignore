@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 coverage/
+coverage-e2e/
+.nyc_output/
 cypress/videos/
 cypress/screenshots/
 *.local

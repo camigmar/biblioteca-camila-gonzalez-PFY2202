@@ -25,8 +25,8 @@ async function enableMocking() {
 
   // Solo dentro de Cypress: deja MSW en la ventana para cambiar respuestas en las pruebas
   if (window.Cypress) {
-    const { http, HttpResponse } = await import('msw')
-    window.msw = { worker, http, HttpResponse }
+    const { http, graphql, HttpResponse } = await import('msw')
+    window.msw = { worker, http, graphql, HttpResponse }
   }
 }
 
